@@ -1,0 +1,257 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--pu1:#1a0533;--pu2:#2d0a5e;--pu3:#4c1d95;--pu4:#7c3aed;--pu5:#a855f7;--pu6:#c084fc;--pu7:#e9d5ff;--pu8:#f5f0ff;
+--acc:#d8b4fe;--gold:#f0c060;
+}
+.page{font-family:'Plus Jakarta Sans',sans-serif;background:#0d0118;min-height:100vh;padding:0 0 3rem;display:flex;flex-direction:column;align-items:center;color:#f0e8ff}
+
+/* BG STARS */
+.stars-bg{position:relative;width:100%;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#c084fc;opacity:.18}
+
+/* HERO */
+.hero{width:100%;max-width:640px;padding:2.5rem 1.5rem 1.5rem;text-align:center;position:relative}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:#1e0640;border:1px solid #3d1278;border-radius:100px;padding:5px 16px 5px 10px;font-size:11px;font-weight:600;color:#c084fc;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.25rem}
+.dot-live{width:6px;height:6px;background:#a855f7;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero-title{font-family:'Playfair Display',serif;font-size:42px;font-weight:900;line-height:1.05;color:#f5f0ff;letter-spacing:-1px;margin-bottom:.5rem}
+.hero-title em{font-style:normal;color:#c084fc}
+.hero-sub{font-size:13px;color:#7c5cad;font-weight:500;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem}
+
+/* DIVIDER */
+.divider{width:100%;max-width:640px;padding:0 1.5rem;display:flex;align-items:center;gap:12px;margin:.25rem 0}
+.div-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,#3d1278,transparent)}
+.div-gem{width:6px;height:6px;background:#7c3aed;transform:rotate(45deg);flex-shrink:0}
+
+/* SAMPLE BUTTON */
+.sample-wrap{width:100%;max-width:640px;padding:0 1.5rem}
+.sample-card{background:#110228;border:1px solid #2d0a5e;border-radius:20px;overflow:hidden}
+.sample-top{background:#160332;padding:1rem 1.25rem;display:flex;align-items:center;gap:10px;border-bottom:1px solid #2d0a5e}
+.sample-dots{display:flex;gap:5px}
+.sd{width:8px;height:8px;border-radius:50%}
+.sample-label{font-size:11px;color:#5b3a8a;font-weight:600;letter-spacing:1px;text-transform:uppercase;flex:1;text-align:center}
+.sample-body{padding:1.5rem 1.25rem;display:flex;flex-direction:column;align-items:center;gap:14px}
+.sample-icon-wrap{width:56px;height:56px;background:#1e0640;border:1px solid #4c1d95;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.sample-text{text-align:center}
+.sample-text h3{font-size:16px;font-weight:700;color:#e9d5ff;margin-bottom:4px}
+.sample-text p{font-size:12px;color:#5b3a8a;line-height:1.6}
+.sample-btn{display:inline-flex;align-items:center;gap:8px;background:#4c1d95;color:#e9d5ff;border:1px solid #7c3aed;border-radius:100px;padding:10px 24px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;text-decoration:none;transition:background .2s}
+.sample-btn:hover{background:#6d28d9}
+.sample-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.stag{background:#1e0640;border:1px solid #3d1278;color:#9b6dd1;font-size:10px;font-weight:600;padding:3px 10px;border-radius:100px;letter-spacing:.5px}
+
+/* PRICE SECTION */
+.price-wrap{width:100%;max-width:640px;padding:0 1.5rem}
+.price-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.sec-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#e9d5ff}
+.lock-btn{display:inline-flex;align-items:center;gap:6px;background:#1e0640;border:1px solid #4c1d95;border-radius:100px;padding:6px 14px;font-size:11px;font-weight:700;color:#9b6dd1;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:border-color .2s}
+.lock-btn:hover{border-color:#7c3aed;color:#c084fc}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pc{background:#0f0122;border:1px solid #2d0a5e;border-radius:20px;padding:1.25rem;position:relative;overflow:hidden;transition:border-color .2s}
+.pc:hover{border-color:#4c1d95}
+.pc-accent{position:absolute;top:0;left:0;right:0;height:3px}
+.pc.simple .pc-accent{background:#4c1d95}
+.pc.complex .pc-accent{background:linear-gradient(90deg,#7c3aed,#c084fc,#7c3aed)}
+.pc.complex{border-color:#4c1d95}
+
+.pc-badge{position:absolute;top:14px;right:14px;background:#2d0a5e;border:1px solid #7c3aed;color:#c084fc;font-size:9px;font-weight:700;padding:3px 8px;border-radius:100px;letter-spacing:1px;text-transform:uppercase}
+
+.tier-no{font-size:10px;font-weight:700;color:#4c1d95;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.tier-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#d8b4fe;margin-bottom:14px}
+
+.price-block{background:#0a0116;border:1px solid #1e0640;border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:baseline;gap:4px}
+.pcur{font-size:12px;color:#5b3a8a;font-weight:600}
+.pdisp{font-family:'Playfair Display',serif;font-size:30px;color:#c084fc;font-weight:700}
+.pinp{font-family:'Playfair Display',serif;font-size:30px;color:#c084fc;background:transparent;border:none;outline:none;width:120px;padding:0;-moz-appearance:textfield;display:none}
+.pinp::-webkit-outer-spin-button,.pinp::-webkit-inner-spin-button{-webkit-appearance:none}
+.punit{font-size:11px;color:#3d1278;margin-left:2px}
+
+.feat{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.feat li{font-size:12px;color:#9b6dd1;display:flex;align-items:flex-start;gap:8px;line-height:1.4;font-weight:500}
+.fcheck{width:14px;height:14px;border-radius:4px;background:#1e0640;border:1px solid #4c1d95;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center}
+.fcheck svg{width:8px;height:8px}
+.complex .fcheck{border-color:#7c3aed;background:#2d0a5e}
+
+.add-head{font-size:9px;font-weight:700;color:#3d1278;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.add-tags{display:flex;flex-wrap:wrap;gap:4px}
+.atag{background:#1a0533;border:1px solid #2d0a5e;color:#5b3a8a;font-size:10px;font-weight:600;padding:3px 9px;border-radius:100px}
+.complex .atag{border-color:#3d1278;color:#7c5cad}
+
+/* NOTE */
+.note-wrap{width:100%;max-width:640px;padding:0 1.5rem}
+.note-card{background:#0f0122;border:1px solid #2d0a5e;border-radius:16px;padding:1rem 1.25rem;display:flex;flex-direction:column;gap:8px}
+.note-row{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:#5b3a8a;line-height:1.6}
+.note-row strong{color:#9b6dd1;font-weight:700;flex-shrink:0}
+
+.footer{font-size:11px;color:#2d0a5e;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-align:right;width:100%;max-width:640px;padding:0 1.5rem}
+
+/* PW MODAL */
+.pw-bg{display:none;position:absolute;inset:0;background:rgba(10,1,22,.85);z-index:100;align-items:flex-start;justify-content:center;padding-top:80px;min-height:900px}
+.pw-bg.show{display:flex}
+.pw-box{background:#110228;border:1px solid #4c1d95;border-radius:24px;padding:2rem 1.5rem;display:flex;flex-direction:column;align-items:center;gap:14px;width:300px}
+.pw-icon{width:48px;height:48px;background:#1e0640;border:1px solid #4c1d95;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.pw-title{font-family:'Playfair Display',serif;font-size:20px;color:#e9d5ff;font-weight:700}
+.pw-sub{font-size:12px;color:#5b3a8a;text-align:center;line-height:1.6}
+.pw-in{width:100%;background:#0a0116;border:1px solid #2d0a5e;border-radius:10px;padding:11px 16px;font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;color:#c084fc;text-align:center;letter-spacing:4px}
+.pw-in:focus{border-color:#7c3aed}
+.pw-err{font-size:12px;color:#a855f7;display:none;font-weight:600}
+.pw-ok{width:100%;background:#4c1d95;color:#e9d5ff;border:1px solid #7c3aed;border-radius:12px;padding:12px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:background .2s}
+.pw-ok:hover{background:#6d28d9}
+.pw-cancel{font-size:12px;color:#3d1278;cursor:pointer;background:none;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600}
+</style>
+
+<div class="page" id="page">
+
+<div class="hero">
+  <div class="hero-eyebrow">
+    <span class="dot-live"></span>
+    Open for orders
+  </div>
+  <div class="hero-title">Ryumart<br><em>Commission</em></div>
+  <div class="hero-sub">CSS &nbsp;·&nbsp; Chat Widget &nbsp;·&nbsp; YouTube Custom</div>
+</div>
+
+<div class="divider"><div class="div-line"></div><div class="div-gem"></div><div class="div-line"></div></div>
+
+<div class="sample-wrap" style="margin-top:.75rem">
+  <div class="sample-card">
+    <div class="sample-top">
+      <div class="sample-dots">
+        <div class="sd" style="background:#3d1278"></div>
+        <div class="sd" style="background:#4c1d95"></div>
+        <div class="sd" style="background:#7c3aed"></div>
+      </div>
+      <div class="sample-label">Video Sample</div>
+      <div style="width:44px"></div>
+    </div>
+    <div class="sample-body">
+      <div class="sample-icon-wrap">
+        <svg width="28" height="20" viewBox="0 0 28 20" fill="none">
+          <path d="M27.4 3.1a3.5 3.5 0 0 0-2.5-2.5C22.6 0 14 0 14 0S5.4 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.4 0 10 0 10s0 4.6.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.4 20 14 20 14 20s8.6 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.6 28 10 28 10s0-4.6-.6-6.9z" fill="#4c1d95"/>
+          <polygon points="11,14.5 18.5,10 11,5.5" fill="#c084fc"/>
+        </svg>
+      </div>
+      <div class="sample-text">
+        <h3>Lihat hasil karya langsung</h3>
+        <p>Kumpulan video sample CSS &amp; chat widget<br>yang sudah pernah dibuat</p>
+      </div>
+      <div class="sample-tags">
+        <span class="stag">Chat Widget</span>
+        <span class="stag">CSS Custom</span>
+        <span class="stag">YT Overlay</span>
+        <span class="stag">Member Highlight</span>
+      </div>
+      <a class="sample-btn" href="https://drive.google.com/drive/folders/1An4GRe3bHsJ3-HeAPomFwe2Q8bR1zb_w?usp=drive_link" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg">
+          <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#4285f4"/>
+          <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0-1.2 4.5h27.5z" fill="#34a853"/>
+          <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.5l5.85 11.5z" fill="#ea4335"/>
+          <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
+          <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
+          <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 27h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
+        </svg>
+        Buka di Google Drive
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="divider" style="margin-top:1.5rem"><div class="div-line"></div><div class="div-gem"></div><div class="div-line"></div></div>
+
+<div class="price-wrap" style="margin-top:.75rem">
+  <div class="price-header">
+    <div class="sec-title">Harga</div>
+    <button class="lock-btn" id="lockBtn" onclick="showPW()">
+      <svg id="lockSvg" width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="2" y="5" width="8" height="6" rx="1.5" fill="#9b6dd1"/><path d="M4 5V3.5a2 2 0 0 1 4 0V5" stroke="#9b6dd1" stroke-width="1.2" fill="none"/></svg>
+      <span id="lockTxt">Edit harga</span>
+    </button>
+  </div>
+
+  <div class="cards">
+    <div class="pc simple">
+      <div class="pc-accent"></div>
+      <div class="tier-no">Tier 01</div>
+      <div class="tier-name">Simple</div>
+      <div class="price-block">
+        <span class="pcur">Rp</span>
+        <span class="pdisp" id="d1">45.000</span>
+        <input class="pinp" id="i1" type="number" value="45000" onchange="upd('i1','d1')"/>
+        <span class="punit">/order</span>
+      </div>
+      <ul class="feat">
+        <li><div class="fcheck"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" stroke="#7c3aed" stroke-width="1.5" fill="none"/></svg></div>Custom Chat Design</li>
+        <li><div class="fcheck"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" stroke="#7c3aed" stroke-width="1.5" fill="none"/></svg></div>CSS Ready to Use</li>
+        <li><div class="fcheck"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" stroke="#7c3aed" stroke-width="1.5" fill="none"/></svg></div>Member &amp; Mod Highlight</li>
+        <li><div class="fcheck"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" stroke="#7c3aed" stroke-width="1.5" fill="none"/></svg></div>Custom Color &amp; Font</li>
+        <li><div class="fcheck"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" stroke="#7c3aed" stroke-width="1.5" fill="none"/></svg></div>Revisi 2x</li>
+      </ul>
+      <div class="add-head">Optional add-on</div>
+      <div class="add-tags"><span class="atag">Membership Alert</span></div>
+    </div>
+
+    <div class="pc complex">
+      <div class="pc-accent"></div>
+      <div class="pc-badge">Recommended</div>
+      <div class="tier-no">Tier 02</div>
+      <div class="tier-name">Complex</div>
+      <div class="price-block">
+        <span class="pcur">Rp</span>
+        <span class="pdisp" id="d2">75.000</span>
+        <input class="pinp" id="i2" type="number" value="75000" onchange="upd('i2','d2')"/>
+        <span class="punit">/order</span>
+      </div>
+      <ul class="feat">
+        <li><div class="fcheck"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" stroke="#c084fc" stroke-width="1.5" fill="none"/></svg></div>Custom Chat Design</li>
+        <li><div class="fcheck"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" stroke="#c084fc" stroke-width="1.5" fill="none"/></svg></div>CSS Ready to Use</li>
+        <li><div class="fcheck"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" stroke="#c084fc" stroke-width="1.5" fill="none"/></svg></div>Member &amp; Mod Highlight</li>
+        <li><div class="fcheck"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" stroke="#c084fc" stroke-width="1.5" fill="none"/></svg></div>YouTube Emote Support</li>
+        <li><div class="fcheck"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" stroke="#c084fc" stroke-width="1.5" fill="none"/></svg></div>Custom Color &amp; Font</li>
+        <li><div class="fcheck"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" stroke="#c084fc" stroke-width="1.5" fill="none"/></svg></div>Revisi 2x</li>
+      </ul>
+      <div class="add-head">Optional add-on</div>
+      <div class="add-tags">
+        <span class="atag">Membership Alert</span>
+        <span class="atag">Superchat Anim</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note-wrap" style="margin-top:1.25rem">
+  <div class="note-card">
+    <div class="note-row"><strong>Include</strong><span>Custom Chat Design · CSS Ready to Use · Member &amp; Mod Highlight · YouTube Emote Support · Custom Color &amp; Font · 2 Revision</span></div>
+    <div class="note-row"><strong>Add-on</strong><span>Membership Alert · Super Chat Animation</span></div>
+  </div>
+</div>
+
+<div class="footer" style="margin-top:1rem">Harga bisa berubah tergantung request</div>
+
+<!-- PASSWORD MODAL -->
+<div class="pw-bg" id="pwBg">
+  <div class="pw-box">
+    <div class="pw-icon">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="9" width="16" height="11" rx="3" fill="#4c1d95"/><path d="M7 9V6.5a4 4 0 0 1 8 0V9" stroke="#c084fc" stroke-width="1.8" fill="none"/><circle cx="11" cy="14.5" r="1.5" fill="#c084fc"/></svg>
+    </div>
+    <div class="pw-title">Password</div>
+    <div class="pw-sub">Masukkan password untuk<br>mengubah harga</div>
+    <input class="pw-in" id="pwIn" type="password" placeholder="· · · · · · · ·" onkeydown="if(event.key==='Enter')chkPW()"/>
+    <div class="pw-err" id="pwErr">Password salah!</div>
+    <button class="pw-ok" onclick="chkPW()">Unlock</button>
+    <button class="pw-cancel" onclick="hidePW()">Batal</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+var ul=false,PW=atob('OTlCYXRhbmc=');
+function showPW(){if(ul){lk();return;}document.getElementById('pwBg').classList.add('show');document.getElementById('pwIn').value='';document.getElementById('pwErr').style.display='none';setTimeout(function(){document.getElementById('pwIn').focus();},100);}
+function hidePW(){document.getElementById('pwBg').classList.remove('show');}
+function chkPW(){if(document.getElementById('pwIn').value===PW){ul=true;hidePW();document.getElementById('lockTxt').textContent='Kunci harga';document.getElementById('lockSvg').style.opacity='.5';['i1','i2'].forEach(function(x){document.getElementById(x).style.display='inline-block';});['d1','d2'].forEach(function(x){document.getElementById(x).style.display='none';});}else{document.getElementById('pwErr').style.display='block';document.getElementById('pwIn').value='';}}
+function lk(){ul=false;document.getElementById('lockTxt').textContent='Edit harga';document.getElementById('lockSvg').style.opacity='1';upd('i1','d1');upd('i2','d2');['i1','i2'].forEach(function(x){document.getElementById(x).style.display='none';});['d1','d2'].forEach(function(x){document.getElementById(x).style.display='inline';});}
+function upd(a,b){var v=parseInt(document.getElementById(a).value)||0;document.getElementById(b).textContent=v.toLocaleString('id-ID');}
+</script>
